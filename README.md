@@ -22,6 +22,21 @@ Stream's Activity Feed V3 SDK enables teams of all sizes to build scalable activ
 - [React tutorial](https://getstream.io/activity-feeds/sdk/react/)
 - [React Native tutorial](https://getstream.io/activity-feeds/sdk/react-native/)
 
+## Current Version
+
+**v1** is the current major version of the React SDK (`@stream-io/feeds-react-sdk`) and the React Native SDK (`@stream-io/feeds-react-native-sdk`), and **v2** of the JavaScript client (`@stream-io/feeds-client`). They support Activity Feeds V3. Read the documentation for [React](https://getstream.io/activity-feeds/docs/react/), [React Native](https://getstream.io/activity-feeds/docs/react-native/) or [JavaScript](https://getstream.io/activity-feeds/docs/javascript/), and find the latest release of each package on the [releases page](https://github.com/GetStream/stream-feeds-js/releases).
+
+Newer features include:
+
+- **Polls** in activities
+- **Pinned activities**
+- **Stories**
+- **Bookmarks** and bookmark folders
+- **Notification feeds**
+- **Collections**: enrich activities with shared data
+- **Activity feedback**: hide activities or show fewer like them
+- **Scheduled activities**
+
 ## Build with AI Agents
 
 If you build with an AI coding agent, our [agent skills](https://getstream.io/agent-skills/docs/installation/) teach it how to use these SDKs correctly. Install them once:
