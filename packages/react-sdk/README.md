@@ -8,6 +8,7 @@ Supported React versions: ^17 || ^18 || ^19
 
 - [Register](https://getstream.io/chat/trial/) to get an API key for Stream Feeds
 - [AI Agent Skills](#build-with-ai-agents) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
 - [Sample apps](../../#react-demo-app)
 - [Docs](https://getstream.io/activity-feeds/docs/)
 
