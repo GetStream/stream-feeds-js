@@ -887,6 +887,23 @@ describe('Feeds client tests', () => {
       superFollowSpy.mockRestore();
     });
   });
+
+  it('unfollow forwards delete_notification_activity to the API', async () => {
+    const superUnfollowSpy = vi
+      .spyOn(Object.getPrototypeOf(Object.getPrototypeOf(client)), 'unfollow')
+      .mockResolvedValue({ follow: generateFollowResponse(), duration: '1ms' });
+
+    await client.unfollow({
+      source: 'timeline:me',
+      target: 'user:other',
+      delete_notification_activity: true,
+    });
+
+    expect(superUnfollowSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ delete_notification_activity: true }),
+    );
+    superUnfollowSpy.mockRestore();
+  });
 });
 
 describe('reconnect reconciliation', () => {

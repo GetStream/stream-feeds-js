@@ -1189,12 +1189,7 @@ export class FeedsClient extends FeedsApi {
     return response;
   }
 
-  async unfollow(request: {
-    source: string;
-    target: string;
-    enrich_own_fields?: boolean;
-    keep_history?: boolean;
-  }) {
+  async unfollow(request: Parameters<FeedsApi['unfollow']>[0]) {
     const response = await super.unfollow(request);
     this.updateStateFromUnfollows([response.follow]);
     this.checkIfOwnFieldsChanged(
