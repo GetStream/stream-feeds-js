@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   cleanup:
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     steps:
       - name: Call cleanup-old-users endpoint
         env:
