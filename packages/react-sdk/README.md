@@ -17,6 +17,21 @@ Stream allows developers to rapidly deploy scalable feeds, chat messaging and vi
 
 Stream's Activity Feed V3 SDK enables teams of all sizes to build scalable activity feeds. The best place to get started is to [follow the tutorial](https://getstream.io/activity-feeds/sdk/react/).
 
+## Current Version
+
+**v1** is the current major version of `@stream-io/feeds-react-sdk`. It supports Activity Feeds V3. Read the [documentation](https://getstream.io/activity-feeds/docs/react/), and find the latest release on the [releases page](https://github.com/GetStream/stream-feeds-js/releases).
+
+Newer features include:
+
+- **Polls** in activities
+- **Pinned activities**
+- **Stories**
+- **Bookmarks** and bookmark folders
+- **Notification feeds**
+- **Collections**: enrich activities with shared data
+- **Activity feedback**: hide activities or show fewer like them
+- **Scheduled activities**
+
 ## Build with AI Agents
 
 If you build with an AI coding agent, our [agent skills](https://getstream.io/agent-skills/docs/installation/) teach it how to use this SDK correctly. Install them once:
