@@ -10,6 +10,7 @@ Bring users together through personalized feeds, threaded discussions, and real-
 
 - [Register](https://getstream.io/chat/trial/) to get an API key for Stream Feeds
 - [AI Agent Skills](#build-with-ai-agents) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
 - [Sample app](../../sample-apps/react-native/ExpoTikTokApp/#expo-tiktok-sample-app)
 - [Docs](https://getstream.io/activity-feeds/docs/)
 

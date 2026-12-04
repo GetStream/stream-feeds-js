@@ -6,6 +6,7 @@ Bring users together through personalized feeds, threaded discussions, and real-
 
 - [Register](https://getstream.io/chat/trial/) to get an API key for Stream Feeds
 - [AI Agent Skills](#build-with-ai-agents) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
 - [React SDK](./packages/react-sdk#official-react-sdk-for-steram-feeds)
 - [React Native SDK](./packages/react-native-sdk#official-react-native-sdk-for-stream-feeds)
 - [JavaScript SDK](./packages/feeds-client#official-plain-js-sdk-and-low-level-client-for-stream-feeds)
