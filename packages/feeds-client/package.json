@@ -1,6 +1,11 @@
 {
   "name": "@stream-io/feeds-client",
   "version": "2.11.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GetStream/stream-feeds-js.git",
+    "directory": "packages/feeds-client"
+  },
   "packageManager": "yarn@3.2.4",
   "main": "./dist/cjs/index.js",
   "module": "./dist/es/index.mjs",

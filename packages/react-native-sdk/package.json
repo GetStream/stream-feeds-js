@@ -1,6 +1,11 @@
 {
   "name": "@stream-io/feeds-react-native-sdk",
   "version": "1.0.25",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GetStream/stream-feeds-js.git",
+    "directory": "packages/react-native-sdk"
+  },
   "packageManager": "yarn@3.5.0",
   "main": "./dist/commonjs/index.js",
   "types": "./dist/typescript/index.d.ts",
