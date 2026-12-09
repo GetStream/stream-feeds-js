@@ -1,6 +1,11 @@
 {
   "name": "@stream-io/feeds-react-sdk",
   "version": "1.0.25",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GetStream/stream-feeds-js.git",
+    "directory": "packages/react-sdk"
+  },
   "description": "Feeds SDK for React",
   "type": "module",
   "exports": {
