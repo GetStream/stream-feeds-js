@@ -4958,6 +4958,7 @@ export interface GetOrCreateFeedRequest {
   next?: string;
   overwrite_interest_weights?: boolean;
   prev?: string;
+  skip_feed_creation?: boolean;
   view?: string;
   watch?: boolean;
   data?: FeedInput;
