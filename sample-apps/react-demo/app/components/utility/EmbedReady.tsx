@@ -3,8 +3,8 @@
 import { useEffect } from 'react';
 import {
   EMBED_MESSAGE_SOURCE,
-  isEmbedMessage,
   isEmbedded,
+  isEmbedMessage,
   isFromHost,
   postToHost,
 } from '../../utility/embed';

@@ -6,7 +6,7 @@ import type {
 import { generateFollowResponse } from '../../../test-utils';
 import { updateStateFollowCreated } from './handle-follow-created';
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('handle-follow-created', () => {
   describe(updateStateFollowCreated.name, () => {

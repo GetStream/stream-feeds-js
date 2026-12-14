@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  View,
-  StyleSheet,
   Image,
   KeyboardAvoidingView,
   Platform,
-  TouchableOpacity,
+  StyleSheet,
   Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { useStableCallback } from '@/hooks/useStableCallback';
 import {

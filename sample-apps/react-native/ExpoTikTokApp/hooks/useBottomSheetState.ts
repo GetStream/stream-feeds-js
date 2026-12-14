@@ -1,11 +1,11 @@
 import type {
-  BottomSheetState,
   BottomSheetData,
+  BottomSheetState,
 } from '@/store/bottom-sheet-state-store';
 import {
-  store,
-  openSheetWith,
   closeSheet,
+  openSheetWith,
+  store,
 } from '@/store/bottom-sheet-state-store';
 import { useStateStore } from '@stream-io/feeds-react-native-sdk';
 import { useStableCallback } from '@/hooks/useStableCallback';

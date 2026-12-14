@@ -1,23 +1,16 @@
 {
+  "extends": "@stream-io/js-config/tsconfig/library-web.json",
   "compilerOptions": {
     "rootDir": "./src",
     "composite": true,
     "outDir": "./dist/types",
-    "module": "preserve",
-    "target": "ES2020",
-    "lib": ["esnext", "dom"],
     "noEmitOnError": true,
-    "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true,
-    "verbatimModuleSyntax": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "skipLibCheck": true,
-    "strict": true,
     "emitDeclarationOnly": true,
-    "declarationMap": true,
-    "jsx": "react-jsx"
+    // Vite reads this when transpiling: keep the assign semantics of class fields
+    // that the ES2020 target had (ES2022 would switch to `defineProperty`).
+    "useDefineForClassFields": false,
+    // Timer handles are typed as `NodeJS.Timeout`.
+    "types": ["node"]
   },
   "exclude": ["**/*.test.ts", "**/test-utils/**/*.ts"],
   "include": ["./src"],

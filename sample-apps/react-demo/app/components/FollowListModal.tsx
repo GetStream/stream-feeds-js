@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState, useEffect } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { Feed, FeedState, UserResponse } from '@stream-io/feeds-react-sdk';
 import { useFollowers, useFollowing, useStateStore } from '@stream-io/feeds-react-sdk';
 import { Avatar } from './utility/Avatar';

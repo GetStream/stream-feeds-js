@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFeedsClient, type UserResponse } from '@stream-io/feeds-react-sdk';
 
 export type MentionSession = {

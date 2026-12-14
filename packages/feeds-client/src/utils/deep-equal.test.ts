@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { deepEqual } from './deep-equal';
 
@@ -247,7 +247,7 @@ describe('utils', () => {
           number: 42,
           boolean: true,
           null: null,
-          undefined: undefined,
+          undefined,
           array: [1, 2, 3],
           nested: { a: 1 },
         };
@@ -256,7 +256,7 @@ describe('utils', () => {
           number: 42,
           boolean: true,
           null: null,
-          undefined: undefined,
+          undefined,
           array: [1, 2, 3],
           nested: { a: 1 },
         };

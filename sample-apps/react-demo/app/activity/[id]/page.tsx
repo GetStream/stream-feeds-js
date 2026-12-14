@@ -12,14 +12,14 @@ import { PollDisplay } from '@/app/components/poll/PollDisplay';
 import { Avatar } from '@/app/components/utility/Avatar';
 import { NavLink } from '@/app/components/utility/NavLink';
 import {
-  StreamActivityWithStateUpdates,
-  useFeedsClient,
-  useStateStore,
-  useClientConnectedUser,
   type ActivityState,
   type ActivityWithStateUpdates,
-  useOwnFollowings,
+  StreamActivityWithStateUpdates,
   StreamFeed,
+  useClientConnectedUser,
+  useFeedsClient,
+  useOwnFollowings,
+  useStateStore,
 } from '@stream-io/feeds-react-sdk';
 import { useParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';

@@ -1,14 +1,14 @@
 import type { ActivityResponse, Attachment } from '@stream-io/feeds-react-sdk';
 import { useFeedContext, useFeedsClient } from '@stream-io/feeds-react-sdk';
 import type { ReactNode } from 'react';
-import { useCallback, useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Composer } from '../common/composer/Composer';
 import { isOGAttachment } from '../common/attachments/is-og-attachment';
 import { Activity } from './Activity';
-import { PollComposerModal, type PollData, type PollComposerModalHandle } from '../poll/PollComposerModal';
-import { ActivitySettingsModal, type ActivitySettings, type ActivitySettingsModalHandle } from './ActivitySettingsModal';
-import { LocationModal, type LocationData, type LocationModalHandle } from './LocationModal';
+import { PollComposerModal, type PollComposerModalHandle, type PollData } from '../poll/PollComposerModal';
+import { type ActivitySettings, ActivitySettingsModal, type ActivitySettingsModalHandle } from './ActivitySettingsModal';
+import { type LocationData, LocationModal, type LocationModalHandle } from './LocationModal';
 
 export const ActivityComposer = ({
   activity,

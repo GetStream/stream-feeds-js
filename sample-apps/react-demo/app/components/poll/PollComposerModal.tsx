@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, forwardRef, useImperativeHandle } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 
 export type PollData = {
   name: string;

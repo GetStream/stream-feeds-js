@@ -1,19 +1,14 @@
 {
+  "extends": "@stream-io/js-config/tsconfig/library-web.json",
   "compilerOptions": {
     "tsBuildInfoFile": "./dist/.tsbuildinfo",
     "rootDir": "src",
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "target": "es2020",
-    "resolveJsonModule": true,
-    "moduleDetection": "force",
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "strict": true,
-    "module": "nodenext",
     "outDir": "dist",
-    "declaration": true,
-    "composite": true
+    "composite": true,
+    "moduleDetection": "force",
+    // Plain `tsc` emits the published ESM, so relative imports need Node's rules.
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   },
   "buildOptions": {
     "verbose": true

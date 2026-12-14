@@ -3,10 +3,10 @@ import type {
   CommentResponse,
 } from '@stream-io/feeds-react-native-sdk';
 import {
-  useOwnCapabilities,
+  FeedOwnCapability,
   isCommentResponse,
   useFeedsClient,
-  FeedOwnCapability,
+  useOwnCapabilities,
 } from '@stream-io/feeds-react-native-sdk';
 import { useMemo } from 'react';
 import { Ionicons } from '@expo/vector-icons';

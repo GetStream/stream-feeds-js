@@ -1,31 +1,12 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "@stream-io/js-config/tsconfig/library-rn.json",
   "compilerOptions": {
     "composite": true,
     "outDir": "./dist/typescript",
     "rootDir": "./src",
-    "module": "ES2020",
-    "target": "ES2020",
-    "lib": ["esnext", "dom"],
-    "noEmitOnError": true,
-    "noImplicitAny": true,
-    "declaration": true,
-    "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "strictNullChecks": true,
-    "sourceMap": true,
-    "inlineSources": true,
-    "jsx": "react-jsx"
+    "noEmitOnError": true
   },
   "exclude": ["**/*.test.ts"],
   "include": ["./src"],
-  "references": [
-    { "path": "../feeds-client/tsconfig.lib.json" }
-  ]
+  "references": [{ "path": "../feeds-client/tsconfig.lib.json" }]
 }
-

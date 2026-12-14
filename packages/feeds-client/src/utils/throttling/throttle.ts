@@ -57,6 +57,8 @@ export const throttle = <T extends unknown[]>(
   };
 
   return {
+    // A method would change the published declaration of `throttledFn`.
+    // eslint-disable-next-line object-shorthand
     throttledFn: function (this: unknown, ...args: T) {
       const now = Date.now();
 

@@ -1,14 +1,14 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed, handleActivityReactionUpdated } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import {
   generateActivityPinResponse,
+  generateActivityReactionUpdatedEvent,
   generateActivityResponse,
+  generateFeedReactionResponse,
   generateFeedResponse,
   generateOwnUser,
   getHumanId,
-  generateActivityReactionUpdatedEvent,
-  generateFeedReactionResponse,
 } from '../../../test-utils';
 import { shouldUpdateState } from '../../../utils';
 import type { EventPayload } from '../../../types-internal';

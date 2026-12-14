@@ -1,6 +1,6 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vitest/config';
-import { name, dependencies, peerDependencies } from './package.json';
+import { dependencies, name, peerDependencies } from './package.json';
 
 const external = [
   ...Object.keys(dependencies),

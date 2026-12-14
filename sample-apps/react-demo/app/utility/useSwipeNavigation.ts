@@ -1,4 +1,4 @@
-import { useRef, useCallback, type TouchEvent } from 'react';
+import { type TouchEvent, useCallback, useRef } from 'react';
 
 export type UseSwipeNavigationOptions = {
   /** Minimum horizontal distance (in pixels) to register as a swipe. Defaults to 10. */

@@ -200,6 +200,7 @@ export class StableWSConnection {
             await sleep(interval);
           }
         }
+        return undefined;
       })(),
       (async () => {
         await sleep(timeout);
@@ -328,6 +329,7 @@ export class StableWSConnection {
       if (response) {
         return response;
       }
+      return undefined;
     } catch (err) {
       this.isConnecting = false;
       throw err;

@@ -13,8 +13,8 @@ import {
 import type { FeedsClient } from '../src/feeds-client';
 import type {
   ActivityAddedEvent,
-  ActivityUpdatedEvent,
   ActivityDeletedEvent,
+  ActivityUpdatedEvent,
 } from '../src/gen/models';
 import type { Feed } from '../src/feed';
 

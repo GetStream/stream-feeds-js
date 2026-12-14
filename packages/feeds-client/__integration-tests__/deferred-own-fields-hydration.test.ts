@@ -1,11 +1,11 @@
 import {
+  afterAll,
+  afterEach,
+  beforeAll,
   describe,
   expect,
   it,
   vi,
-  afterEach,
-  beforeAll,
-  afterAll,
 } from 'vitest';
 import type { UserRequest } from '../src/gen/models';
 import {

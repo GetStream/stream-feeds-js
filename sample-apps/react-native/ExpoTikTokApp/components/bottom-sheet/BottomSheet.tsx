@@ -2,10 +2,10 @@ import type { PropsWithChildren} from 'react';
 import React, { useEffect, useMemo, useRef } from 'react';
 import {
   Dimensions,
+  Platform,
+  Pressable,
   StyleSheet,
   View,
-  Pressable,
-  Platform,
 } from 'react-native';
 import type {
   GestureType} from 'react-native-gesture-handler';
@@ -14,10 +14,10 @@ import {
   GestureDetector
 } from 'react-native-gesture-handler';
 import Animated, {
+  runOnJS,
+  useAnimatedStyle,
   useSharedValue,
   withTiming,
-  useAnimatedStyle,
-  runOnJS,
 } from 'react-native-reanimated';
 import { useBottomSheetState } from '@/hooks/useBottomSheetState';
 import { closeSheet as closeSheetInternal } from '@/store/bottom-sheet-state-store';

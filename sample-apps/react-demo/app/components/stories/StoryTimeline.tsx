@@ -4,7 +4,7 @@ import type {
 import {
   useAggregatedActivities,
 } from '@stream-io/feeds-react-sdk';
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { StoryViewer } from './StoryViewer';
 import { StoryCircle } from './StoryCircle';
 

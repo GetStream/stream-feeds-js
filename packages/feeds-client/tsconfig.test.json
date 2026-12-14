@@ -1,15 +1,10 @@
 {
+  "extends": "@stream-io/js-config/tsconfig/app-web.json",
   "compilerOptions": {
     "rootDir": ".",
-    "lib": ["esnext", "dom"],
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true,
-    "verbatimModuleSyntax": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "strict": true,
-    "jsx": "react-jsx"
+    // Tests use ES2023 array methods (`toReversed`) and Node's `fs`/`path`.
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["node"]
   },
   "include": ["**/*.test.ts", "**/test-utils/**/*.ts"]
 }

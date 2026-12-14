@@ -1,8 +1,8 @@
 import type {
   AddCommentReactionResponse,
   AddReactionResponse,
-  DeleteActivityReactionResponse,
   CommentResponse,
+  DeleteActivityReactionResponse,
   DeleteCommentReactionResponse,
   FollowResponse,
 } from '../gen/models';

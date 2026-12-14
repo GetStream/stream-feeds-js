@@ -1,12 +1,12 @@
 import type {
-  FollowResponse,
   FeedResponse,
+  FollowResponse,
   UserResponse,
 } from '../../../gen/models';
 import { generateFollowResponse } from '../../../test-utils';
 import { updateStateFollowDeleted } from './handle-follow-deleted';
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('handle-follow-deleted', () => {
   describe(updateStateFollowDeleted.name, () => {

@@ -11,8 +11,8 @@ import axiosImport from 'axios';
 // accessed directly from `require('axios')` rather than `require('axios').default`.
 const axios = axiosImport.default ?? axiosImport;
 import type {
-  RequestMetadata,
   FeedsClientOptions,
+  RequestMetadata,
   StreamResponse,
 } from './types';
 import { StreamApiError } from './types';

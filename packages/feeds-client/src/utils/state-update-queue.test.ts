@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { shouldUpdateState } from './state-update-queue';
 
@@ -31,7 +31,7 @@ describe('state-update-queue', () => {
 
       const result = shouldUpdateState({
         stateUpdateQueueId: 'test-id',
-        stateUpdateQueue: stateUpdateQueue,
+        stateUpdateQueue,
         watch: true,
         isTriggeredByConnectedUser: true,
       });

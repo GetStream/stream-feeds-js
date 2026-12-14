@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   NativeSyntheticEvent,
-  TextInputSelectionChangeEventData,
-  TextInputProps} from 'react-native';
+  TextInputProps,
+  TextInputSelectionChangeEventData} from 'react-native';
 import {
+  Platform,
   StyleSheet,
   TextInput,
   View,
-  Platform,
 } from 'react-native';
 import { AutocompleteSearch } from '@/components/common/autocomplete-input/AutocompleteSearch';
 import { AutocompleteSearchResults } from '@/components/common/autocomplete-input/AutocompleteSearchResults';
