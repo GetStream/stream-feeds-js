@@ -94,13 +94,13 @@ describe('Activities page', () => {
       activities: [
         {
           feeds: [feed.feed],
-          id: '1',
+          id: crypto.randomUUID(),
           type: 'post',
           text: 'hi',
         },
         {
           feeds: [feed.feed],
-          id: '2',
+          id: crypto.randomUUID(),
           type: 'post',
           text: 'hi',
         },
@@ -115,13 +115,13 @@ describe('Activities page', () => {
       activities: [
         {
           feeds: [feed.feed],
-          id: '1',
+          id: crypto.randomUUID(),
           type: 'post',
           text: 'hi',
         },
         {
           feeds: [feed.feed],
-          id: '2',
+          id: crypto.randomUUID(),
           type: 'post',
           text: 'hi',
         },
