@@ -23,7 +23,7 @@ describe('Aggregated notification feed with filter_tags filter', () => {
     await client.connectUser(user, createTestTokenGenerator(user));
     serverClient = getServerClient();
 
-    feed = client.feed('notification', crypto.randomUUID());
+    feed = client.feed('notification', user.id);
     await feed.getOrCreate({
       watch: true,
       filter: { filter_tags: ['blue'] },
