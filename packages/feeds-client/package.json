@@ -6,6 +6,22 @@
     "url": "https://github.com/GetStream/stream-feeds-js.git",
     "directory": "packages/feeds-client"
   },
+  "description": "Official JavaScript and TypeScript client for Stream Activity Feeds v3",
+  "keywords": [
+    "stream",
+    "getstream",
+    "activity-feeds",
+    "activity-feed",
+    "feeds",
+    "feeds-v3",
+    "javascript",
+    "typescript",
+    "sdk",
+    "social",
+    "timeline",
+    "notifications"
+  ],
+  "homepage": "https://getstream.io/activity-feeds/docs/javascript/",
   "packageManager": "yarn@3.2.4",
   "main": "./dist/cjs/index.js",
   "module": "./dist/es/index.mjs",

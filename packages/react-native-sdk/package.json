@@ -6,6 +6,22 @@
     "url": "https://github.com/GetStream/stream-feeds-js.git",
     "directory": "packages/react-native-sdk"
   },
+  "description": "Official React Native and Expo SDK for Stream Activity Feeds v3",
+  "keywords": [
+    "stream",
+    "getstream",
+    "activity-feeds",
+    "activity-feed",
+    "feeds",
+    "feeds-v3",
+    "react-native",
+    "expo",
+    "sdk",
+    "social",
+    "timeline",
+    "notifications"
+  ],
+  "homepage": "https://getstream.io/activity-feeds/docs/react-native/",
   "packageManager": "yarn@3.5.0",
   "main": "./dist/commonjs/index.js",
   "types": "./dist/typescript/index.d.ts",

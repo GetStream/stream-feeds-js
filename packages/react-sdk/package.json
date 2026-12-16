@@ -6,7 +6,21 @@
     "url": "https://github.com/GetStream/stream-feeds-js.git",
     "directory": "packages/react-sdk"
   },
-  "description": "Feeds SDK for React",
+  "description": "Official React SDK for Stream Activity Feeds v3",
+  "keywords": [
+    "stream",
+    "getstream",
+    "activity-feeds",
+    "activity-feed",
+    "feeds",
+    "feeds-v3",
+    "react",
+    "sdk",
+    "social",
+    "timeline",
+    "notifications"
+  ],
+  "homepage": "https://getstream.io/activity-feeds/docs/react/",
   "type": "module",
   "exports": {
     ".": {
@@ -25,12 +39,6 @@
   "files": [
     "dist",
     "!dist/.tsbuildinfo"
-  ],
-  "keywords": [
-    "react",
-    "sdk",
-    "feeds",
-    "v3"
   ],
   "author": {
     "name": "GetStream.io, Inc.",
