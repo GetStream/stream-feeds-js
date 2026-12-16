@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [2.12.1](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.12.0...@stream-io/feeds-client-2.12.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* add npm descriptions, keywords and homepage to the packages ([#334](https://github.com/GetStream/stream-feeds-js/issues/334)) ([f2d4933](https://github.com/GetStream/stream-feeds-js/commit/f2d4933129d28bbaa02fde5a9804693ec0a111cd))
+
 ## [2.12.0](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.11.0...@stream-io/feeds-client-2.12.0) (2026-12-14)
 
 
