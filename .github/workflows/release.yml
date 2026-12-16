@@ -11,7 +11,7 @@ on:
       dry_run:
         description: 'Dry run: compute the release versions, publish nothing'
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: version-and-release-${{ github.ref }}
