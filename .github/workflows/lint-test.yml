@@ -18,7 +18,7 @@ permissions:
 jobs:
   lint-and-test:
     timeout-minutes: 30
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-2core }
     strategy:
       matrix:
         node-version: [24.x]
