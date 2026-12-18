@@ -1,14 +1,14 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleCommentReactionDeleted } from './handle-comment-reaction-deleted';
 import {
+  generateCommentReactionDeletedEvent,
   generateCommentResponse,
   generateFeedReactionResponse,
   generateFeedResponse,
   generateOwnUser,
   getHumanId,
-  generateCommentReactionDeletedEvent,
 } from '../../../test-utils';
 import { shouldUpdateState } from '../../../utils';
 import type { CommentResponse, FeedsReactionResponse } from '../../../gen/models';

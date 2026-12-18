@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type {
+  ActivityResponse,
   BookmarkAddedEvent,
   BookmarkDeletedEvent,
-  BookmarkUpdatedEvent,
-  ActivityResponse,
   BookmarkResponse,
+  BookmarkUpdatedEvent,
   UserResponse,
 } from '../../../gen/models';
 import {

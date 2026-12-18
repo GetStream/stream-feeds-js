@@ -1,4 +1,4 @@
-import type { ActivityResponse, CommentResponse, Attachment } from '@stream-io/feeds-react-sdk';
+import type { ActivityResponse, Attachment, CommentResponse } from '@stream-io/feeds-react-sdk';
 import { useFeedsClient } from '@stream-io/feeds-react-sdk';
 import { useCallback, useEffect, useState } from 'react';
 import { Composer } from '../common/composer/Composer';

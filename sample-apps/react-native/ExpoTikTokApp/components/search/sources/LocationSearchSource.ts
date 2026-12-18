@@ -1,8 +1,8 @@
 import { BaseSearchSource } from '@stream-io/feeds-react-native-sdk';
 import type {
-  SearchSourceOptions,
-  FeedsClient,
   ActivityResponse,
+  FeedsClient,
+  SearchSourceOptions,
 } from '@stream-io/feeds-react-native-sdk';
 
 export class LocationSearchSource extends BaseSearchSource<ActivityResponse> {

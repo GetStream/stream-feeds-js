@@ -91,7 +91,7 @@ describe('URL previews page', () => {
       type: 'post',
       text: `Check this out: ${url}`,
       skip_enrich_url: true,
-      attachments: attachments,
+      attachments,
     });
     expect(activityResponse.activity).toBeDefined();
 
@@ -100,7 +100,7 @@ describe('URL previews page', () => {
       object_id: activityResponse.activity.id,
       object_type: 'activity',
       skip_enrich_url: true,
-      attachments: attachments,
+      attachments,
     });
     expect(commentResponse.comment).toBeDefined();
   });

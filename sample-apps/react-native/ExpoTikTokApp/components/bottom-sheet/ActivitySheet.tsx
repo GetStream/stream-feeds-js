@@ -8,8 +8,8 @@ import {
 } from '@stream-io/feeds-react-native-sdk';
 import { useBottomSheetState } from '@/hooks/useBottomSheetState';
 import {
-  setEditingActivity,
   resetState,
+  setEditingActivity,
 } from '@/store/activity-action-state-store';
 import { useStableCallback } from '@/hooks/useStableCallback';
 import { SheetList } from '@/components/bottom-sheet/SheetList';

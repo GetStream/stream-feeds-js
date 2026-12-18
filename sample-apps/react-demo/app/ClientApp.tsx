@@ -1,14 +1,14 @@
 'use client';
 
-import { useCreateFeedsClient, StreamFeeds } from '@stream-io/feeds-react-sdk';
+import { StreamFeeds, useCreateFeedsClient } from '@stream-io/feeds-react-sdk';
 import * as Sentry from '@sentry/nextjs';
 import { AppSkeleton } from './AppSkeleton';
 import { OwnFeedsContextProvider } from './own-feeds-context';
 import { FollowSuggestionsContextProvider } from './follow-suggestions-context';
 import { ConnectionAlert } from './components/utility/ConnectionAlert';
 import { generateUsername } from 'unique-username-generator';
-import { useEffect, useMemo, useState, type PropsWithChildren } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { type PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { LoadingIndicator } from './components/utility/LoadingIndicator';
 import { EmbedSession } from './components/utility/EmbedSession';
 import { userIdToName } from './utility/userIdToName';

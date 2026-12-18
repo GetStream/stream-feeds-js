@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, expect } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { FeedsClient, handleUserUpdated } from '../..';
 import { generateOwnUser, generateUserResponse } from '../../../test-utils';

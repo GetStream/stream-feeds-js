@@ -21,19 +21,14 @@
     "unique-username-generator": "^1.5.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
     "@tailwindcss/postcss": "^4.2.1",
     "@types/node": "^25",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "daisyui": "^5.5.19",
     "eslint": "^9.39.4",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.4.0",
     "postcss": "^8",
     "tailwindcss": "^4.2.1",
-    "typescript": "~5.9.3",
-    "typescript-eslint": "^8.57.0"
+    "typescript": "^6.0.3"
   }
 }

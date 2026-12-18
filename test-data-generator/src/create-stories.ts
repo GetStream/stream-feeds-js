@@ -1,7 +1,7 @@
 import {
-  StreamClient,
-  type Attachment,
   type ActivityRequest,
+  type Attachment,
+  StreamClient,
 } from '@stream-io/node-sdk';
 import fs from 'node:fs/promises';
 import path from 'node:path';

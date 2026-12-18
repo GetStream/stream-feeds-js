@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { FeedsClient } from './feeds-client';
 import { connectActivityToFeed, isAnyFeedWatched } from './active-activity';
 import { Feed } from '../feed/feed';

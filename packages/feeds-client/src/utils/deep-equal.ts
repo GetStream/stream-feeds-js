@@ -7,7 +7,7 @@ export const deepEqual = (x: any, y: any) => {
     typeof y == 'object' &&
     y != null
   ) {
-    if (Object.keys(x).length != Object.keys(y).length) return false;
+    if (Object.keys(x).length !== Object.keys(y).length) return false;
 
     for (const prop in x) {
       if (Object.prototype.hasOwnProperty.call(y, prop)) {

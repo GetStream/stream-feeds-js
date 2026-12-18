@@ -1,5 +1,5 @@
-import { isImageFile, useFeedsClient, type Attachment } from '@stream-io/feeds-react-sdk';
-import { forwardRef, useCallback, useState, useEffect, useMemo, useRef, useImperativeHandle } from 'react';
+import { type Attachment, isImageFile, useFeedsClient } from '@stream-io/feeds-react-sdk';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { AttachmentPreview } from './AttachmentPreview';
 import { AttachmentUploadProgress } from './AttachmentUploadProgress';
 

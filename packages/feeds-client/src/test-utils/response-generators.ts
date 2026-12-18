@@ -1,20 +1,20 @@
 import type {
   ActivityPinResponse,
   ActivityResponse,
+  AggregatedActivityResponse,
   BookmarkFolderResponse,
   BookmarkResponse,
-  FeedMemberResponse,
   CommentResponse,
+  FeedMemberResponse,
   FeedResponse,
   FeedsReactionResponse,
   FollowResponse,
+  NotificationFeedUpdatedEvent,
+  NotificationStatusResponse,
   OwnUserResponse,
   PinActivityResponse,
   UserResponse,
   UserResponseCommonFields,
-  NotificationFeedUpdatedEvent,
-  NotificationStatusResponse,
-  AggregatedActivityResponse,
 } from '../gen/models';
 import { humanId } from 'human-id';
 import type { EventPayload } from '../types-internal';

@@ -85,12 +85,12 @@ import {
   Feed,
   type FeedState,
   handleActivityDeleted,
+  handleActivityPinned,
   handleActivityReactionAdded,
   handleActivityReactionDeleted,
   handleActivityReactionUpdated,
-  handleActivityUpdated,
-  handleActivityPinned,
   handleActivityUnpinned,
+  handleActivityUpdated,
   handleBookmarkAdded,
   handleBookmarkDeleted,
   handleBookmarkUpdated,
@@ -121,11 +121,11 @@ import { updateCommentCount } from '../feed/event-handlers/comment/utils';
 import { feedsLoggerSystem } from '../utils';
 import { handleCommentReactionUpdated } from '../feed/event-handlers/comment/handle-comment-reaction-updated';
 import {
-  throttle,
   clearQueuedFeeds,
-  type ThrottledGetBatchedOwnFields,
-  type GetBatchedOwnFieldsThrottledCallback,
   DEFAULT_BATCH_OWN_FIELDS_THROTTLING_INTERVAL,
+  type GetBatchedOwnFieldsThrottledCallback,
+  throttle,
+  type ThrottledGetBatchedOwnFields,
 } from '../utils/throttling';
 import { withRetry } from '../utils/retry';
 import { ActivityWithStateUpdates } from '../activity-with-state-updates/activity-with-state-updates';
@@ -1390,6 +1390,7 @@ export class FeedsClient extends FeedsApi {
         'own_followings',
       ],
     });
+    return undefined;
   }
 
   private findAllActiveFeedsByActivityId(activityId: string) {

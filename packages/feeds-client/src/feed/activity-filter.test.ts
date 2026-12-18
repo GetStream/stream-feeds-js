@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { activityFilter, filterAggregatedActivities } from './activity-filter';
 import type { GetOrCreateFeedRequest } from '../gen/models';
 import {

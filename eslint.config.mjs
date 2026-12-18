@@ -1,81 +1,46 @@
-import globals from 'globals';
-import pluginJs from '@eslint/js';
-import tsEsLint from 'typescript-eslint';
-import pluginReact from 'eslint-plugin-react';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
-import importPlugin from 'eslint-plugin-import';
-/*
- * Please do not remove eslint-plugin-unused-imports. It's used to clean
- * up OpenAPI spec generated code of unused imports. If we find a better
- * solution to this, it can of course go as it has no particular other use.
- */
-import unusedImports from 'eslint-plugin-unused-imports';
+import { defineConfig } from 'eslint/config';
+import { base, generated, react } from '@stream-io/js-config/eslint';
+import { reactNative } from '@stream-io/js-config/eslint/react-native';
 
-/** @type {import('eslint').Linter.Config[]} */
-export default [
-  { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },
+const reactNativeFiles = [
+  'packages/react-native-sdk/**',
+  'sample-apps/react-native/**',
+];
+
+export default defineConfig(
+  base,
+  react,
+  reactNative.map((config) => ({ ...config, files: reactNativeFiles })),
+  // OpenAPI output: `yarn lint:gen` drops the imports the generator leaves unused.
+  generated(['packages/**/src/gen/**/*.ts']),
   {
-    ignores: ['**/node_modules/**', '**/build/**', '**/dist/**', '**/.next/**'],
-  },
-  { languageOptions: { globals: globals.node } },
-  { languageOptions: { globals: globals.browser } },
-  pluginJs.configs.recommended,
-  ...tsEsLint.configs.recommended,
-  pluginReact.configs.flat.recommended,
-  {
-    plugins: {
-      import: importPlugin,
-      'react-hooks': reactHooksPlugin,
-      'unused-imports': unusedImports,
-    },
-    settings: {
-      react: { version: 'detect' },
-    },
-  },
-  {
+    name: 'feeds/style',
     rules: {
       'dot-notation': 'error',
-      'unused-imports/no-unused-imports': 'error',
-      'no-async-promise-executor': 'off',
-      'no-empty-pattern': 'off',
-      'no-empty': 'off',
-      'prefer-const': 'warn',
       '@typescript-eslint/array-type': ['error', { default: 'array-simple' }],
       '@typescript-eslint/consistent-indexed-object-style': 'error',
-      '@typescript-eslint/consistent-type-imports': 'error',
-      '@typescript-eslint/ban-ts-comment': 'error',
-      '@typescript-eslint/no-empty-object-type': 'off',
-      '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-require-imports': 'off',
-      '@typescript-eslint/no-shadow': 'error',
-      '@typescript-eslint/no-unsafe-function-type': 'off',
-      '@typescript-eslint/no-unused-vars': [
-        'warn',
-        {
-          args: 'all',
-          argsIgnorePattern: '^_',
-          caughtErrors: 'all',
-          caughtErrorsIgnorePattern: '^_',
-          destructuredArrayIgnorePattern: '^_',
-          varsIgnorePattern: '^_',
-          ignoreRestSiblings: true,
-        },
-      ],
-      'import/no-extraneous-dependencies': 'error',
-      'react/no-children-prop': 'off',
-      'react/no-unescaped-entities': 'off',
-      'react/react-in-jsx-scope': 'off',
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'error',
     },
   },
   {
+    // The Expo app typechecks with `jsx: react-native` (classic runtime, from
+    // `expo/tsconfig.base`), so JSX references `React`: undo the `jsxPragma: null`
+    // of the JSX-runtime preset.
+    name: 'feeds/expo-classic-jsx',
+    files: ['sample-apps/react-native/**/*.tsx'],
+    languageOptions: {
+      parserOptions: { jsxPragma: 'React' },
+    },
+  },
+  {
+    // SDK code logs through `@stream-io/logger`.
+    name: 'feeds/no-console',
     files: ['packages/**/*.ts'],
     rules: {
       'no-console': 'error',
     },
   },
   {
+    name: 'feeds/tests',
     files: ['**/*.test.ts'],
     rules: {
       'dot-notation': 'off',
@@ -83,9 +48,11 @@ export default [
     },
   },
   {
+    // Docs snippets print results for the reader.
+    name: 'feeds/docs-snippets',
     files: ['**/__integration-tests__/docs-snippets/*.test.ts'],
     rules: {
       'no-console': 'off',
     },
   },
-];
+);

@@ -1,7 +1,7 @@
 import {
-  StreamClient,
-  type Attachment,
   type ActivityRequest,
+  type Attachment,
+  StreamClient,
 } from '@stream-io/node-sdk';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { File } from 'node:buffer';
 import 'dotenv/config';
 
-import type { User, Poll, Feature, FeatureProbabilities } from './types.js';
+import type { Feature, FeatureProbabilities, Poll, User } from './types.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -175,7 +175,7 @@ async function main(): Promise<void> {
     const activity: ActivityRequest = {
       type: 'post',
       feeds: [userFeed.feed],
-      text: text,
+      text,
       user_id: user.id,
     };
 

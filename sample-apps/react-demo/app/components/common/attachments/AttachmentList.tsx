@@ -1,5 +1,5 @@
 import type { Attachment as AttachmentType } from '@stream-io/feeds-react-sdk';
-import { useState, useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Attachment } from './Attachment';
 import { ImageViewer } from './ImageViewer';
 import { SIZE_DIMENSIONS } from './sizes';

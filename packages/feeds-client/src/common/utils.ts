@@ -1,7 +1,9 @@
 export const sleep = (m: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, m));
 
-export function isFunction<T>(value: Function | T): value is Function {
+type AnyFunction = (...args: any[]) => any;
+
+export function isFunction<T>(value: AnyFunction | T): value is AnyFunction {
   return (
     value &&
     (Object.prototype.toString.call(value) === '[object Function]' ||

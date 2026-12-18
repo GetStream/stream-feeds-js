@@ -3,11 +3,11 @@ import { useFeedContext } from '@stream-io/feeds-react-native-sdk';
 import React, { useMemo } from 'react';
 import {
   Dimensions,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-  Platform,
 } from 'react-native';
 import { useActivityPagerContext } from '@/contexts/ActivityPagerContext';
 import { PagerVideo } from '@/components/activity-pager/PagerVideo';

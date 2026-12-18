@@ -1,16 +1,16 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleBookmarkUpdated } from './handle-bookmark-updated';
 import {
   generateActivityPinResponse,
   generateActivityResponse,
+  generateBookmarkResponse,
+  generateBookmarkUpdatedEvent,
+  generateFeedReactionResponse,
   generateFeedResponse,
   generateOwnUser,
   getHumanId,
-  generateFeedReactionResponse,
-  generateBookmarkUpdatedEvent,
-  generateBookmarkResponse,
 } from '../../../test-utils/response-generators';
 
 const generateBookmarkFolder = (id: string) => ({

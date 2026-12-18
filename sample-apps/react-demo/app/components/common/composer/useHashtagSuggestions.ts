@@ -1,5 +1,5 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { useFeedsClient, type Feed } from '@stream-io/feeds-react-sdk';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { type Feed, useFeedsClient } from '@stream-io/feeds-react-sdk';
 
 export type HashtagSession = {
   active: boolean;

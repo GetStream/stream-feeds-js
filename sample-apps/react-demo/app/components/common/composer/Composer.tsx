@@ -1,12 +1,12 @@
 import type { Attachment, Feed } from '@stream-io/feeds-react-sdk';
 import type { ReactNode } from 'react';
-import { useCallback, useState, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { LoadingIndicator } from '../../utility/LoadingIndicator';
 import { FileUpload } from './FileUpload';
 import { AttachmentPreviewList, type AttachmentPreviewListHandle } from '../attachments/AttachmentPreviewList';
 import { useMentionSuggestions } from './useMentionSuggestions';
 import { useHashtagSuggestions, type UseHashtagSuggestionsOptions } from './useHashtagSuggestions';
-import { useCaretPosition, type CaretPosition } from './useCaretPosition';
+import { type CaretPosition, useCaretPosition } from './useCaretPosition';
 import { MentionSuggestionList } from './MentionSuggestionList';
 import { HashtagSuggestionList } from './HashtagSuggestionList';
 import type { PollData } from '../../poll/PollComposerModal';

@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  TextInput,
-  Text,
-  View,
-  StyleSheet,
   ActivityIndicator,
-  Pressable,
   FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useStableCallback } from '@/hooks/useStableCallback';

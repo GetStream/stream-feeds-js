@@ -3,9 +3,9 @@ import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleFeedMemberRemoved } from './handle-feed-member-removed';
 import {
-  generateFeedResponse,
   generateFeedMemberRemovedEvent,
   generateFeedMemberResponse,
+  generateFeedResponse,
   generateOwnUser,
   getHumanId,
 } from '../../../test-utils/response-generators';
