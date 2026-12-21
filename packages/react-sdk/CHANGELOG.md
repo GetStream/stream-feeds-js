@@ -2,6 +2,21 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [1.0.27](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-react-sdk-1.0.26...@stream-io/feeds-react-sdk-1.0.27) (2026-12-16)
+
+### Dependency Updates
+
+* `@stream-io/feeds-client` updated to version `2.12.1`
+
+### Bug Fixes
+
+* add npm descriptions, keywords and homepage to the packages ([#334](https://github.com/GetStream/stream-feeds-js/issues/334)) ([f2d4933](https://github.com/GetStream/stream-feeds-js/commit/f2d4933129d28bbaa02fde5a9804693ec0a111cd))
+
+## [1.0.26](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-react-sdk-1.0.25...@stream-io/feeds-react-sdk-1.0.26) (2026-12-14)
+
+### Dependency Updates
+
+* `@stream-io/feeds-client` updated to version `2.12.0`
 ## [1.0.25](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-react-sdk-1.0.24...@stream-io/feeds-react-sdk-1.0.25) (2026-11-18)
 
 ### Dependency Updates

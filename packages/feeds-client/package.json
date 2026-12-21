@@ -1,11 +1,27 @@
 {
   "name": "@stream-io/feeds-client",
-  "version": "2.11.0",
+  "version": "2.12.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/GetStream/stream-feeds-js.git",
     "directory": "packages/feeds-client"
   },
+  "description": "Official JavaScript and TypeScript client for Stream Activity Feeds v3",
+  "keywords": [
+    "stream",
+    "getstream",
+    "activity-feeds",
+    "activity-feed",
+    "feeds",
+    "feeds-v3",
+    "javascript",
+    "typescript",
+    "sdk",
+    "social",
+    "timeline",
+    "notifications"
+  ],
+  "homepage": "https://getstream.io/activity-feeds/docs/javascript/",
   "packageManager": "yarn@3.2.4",
   "main": "./dist/cjs/index.js",
   "module": "./dist/es/index.mjs",
@@ -74,7 +90,7 @@
     "react-dom": "catalog:",
     "rimraf": "^6.1.3",
     "typescript": "^6.0.3",
-    "vite": "^8",
+    "vite": "^8.4.4",
     "vitest": "^4.1.0"
   },
   "peerDependencies": {

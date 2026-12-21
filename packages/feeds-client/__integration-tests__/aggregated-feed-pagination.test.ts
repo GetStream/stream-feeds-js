@@ -17,7 +17,7 @@ describe('Aggregated Feed Pagination Integration Tests', () => {
   let feed: ReturnType<FeedsClient['feed']>;
   const user: UserRequest = getTestUser();
   const feedGroup = 'notification';
-  const feedId = crypto.randomUUID();
+  const feedId = user.id;
   const serverClient = getServerClient();
 
   beforeAll(async () => {

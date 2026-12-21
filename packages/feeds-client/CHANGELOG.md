@@ -2,6 +2,25 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [2.12.1](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.12.0...@stream-io/feeds-client-2.12.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* add npm descriptions, keywords and homepage to the packages ([#334](https://github.com/GetStream/stream-feeds-js/issues/334)) ([f2d4933](https://github.com/GetStream/stream-feeds-js/commit/f2d4933129d28bbaa02fde5a9804693ec0a111cd))
+
+## [2.12.0](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.11.0...@stream-io/feeds-client-2.12.0) (2026-12-14)
+
+
+### Features
+
+* Add skip_feed_creation to getOrCreate ([#333](https://github.com/GetStream/stream-feeds-js/issues/333)) ([e26d5d5](https://github.com/GetStream/stream-feeds-js/commit/e26d5d5b0d9d15241aaa4b37d772b0056be13080))
+
+
+### Bug Fixes
+
+* **feeds-client:** accept delete_notification_activity in FeedsClient.unfollow ([#323](https://github.com/GetStream/stream-feeds-js/issues/323)) ([5fc9358](https://github.com/GetStream/stream-feeds-js/commit/5fc9358a1c46dc085b2027921e3cad67443adf91))
+
 ## [2.11.0](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.10.0...@stream-io/feeds-client-2.11.0) (2026-11-18)
 
 

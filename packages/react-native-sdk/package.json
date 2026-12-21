@@ -1,11 +1,27 @@
 {
   "name": "@stream-io/feeds-react-native-sdk",
-  "version": "1.0.25",
+  "version": "1.0.27",
   "repository": {
     "type": "git",
     "url": "https://github.com/GetStream/stream-feeds-js.git",
     "directory": "packages/react-native-sdk"
   },
+  "description": "Official React Native and Expo SDK for Stream Activity Feeds v3",
+  "keywords": [
+    "stream",
+    "getstream",
+    "activity-feeds",
+    "activity-feed",
+    "feeds",
+    "feeds-v3",
+    "react-native",
+    "expo",
+    "sdk",
+    "social",
+    "timeline",
+    "notifications"
+  ],
+  "homepage": "https://getstream.io/activity-feeds/docs/react-native/",
   "packageManager": "yarn@3.5.0",
   "main": "./dist/commonjs/index.js",
   "types": "./dist/typescript/index.d.ts",
@@ -62,7 +78,7 @@
     "react-native-builder-bob": "0.40.12",
     "react-test-renderer": "19.1.0",
     "typescript": "^6.0.3",
-    "vitest": "^3.2.1"
+    "vitest": "^4.1.0"
   },
   "react-native-builder-bob": {
     "source": "src",
