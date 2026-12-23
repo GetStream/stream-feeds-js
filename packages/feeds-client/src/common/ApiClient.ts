@@ -76,10 +76,8 @@ export class ApiClient {
       body?.presence
     ) {
       this.logger.info('Getting connection_id for watch or presence request');
-      const connectionId = await this.connectionIdManager.getConnectionId();
-      if (connectionId) {
-        queryParams.connection_id = connectionId;
-      }
+      queryParams.connection_id =
+        await this.connectionIdManager.getConnectionId();
     }
 
     let requestUrl = url;
@@ -161,7 +159,7 @@ export class ApiClient {
         this.logger.info(
           'Token expired, fetching a new one and retrying request',
         );
-        await this.tokenManager.loadToken();
+        await this.tokenManager.refreshToken(token);
         return await this.sendRequest(
           method,
           url,
@@ -179,20 +177,6 @@ export class ApiClient {
       );
     }
   };
-
-  get webSocketBaseUrl() {
-    const params = new URLSearchParams();
-    params.set('api_key', this.apiKey);
-    Object.keys(this.commonHeaders).forEach((key) => {
-      params.set(key, this.commonHeaders[key]);
-    });
-
-    const wsBaseURL = this.baseUrl
-      .replace('http', 'ws')
-      .replace(':3030', ':8800');
-
-    return `${wsBaseURL}/api/v2/connect?${params.toString()}`;
-  }
 
   public generateStreamClientHeader() {
     // TODO: figure out a way to inject this during the build process

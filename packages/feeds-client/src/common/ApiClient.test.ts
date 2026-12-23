@@ -113,13 +113,5 @@ describe('ApiClient', () => {
       expect(config.params).toEqual({ api_key: API_KEY });
       expect(config.timeout).toBe(1234);
     });
-
-    it('does not leak custom headers into the WebSocket URL', () => {
-      const apiClient = createApiClient({
-        custom_headers: { 'x-stream-ext': 'my-value' },
-      });
-
-      expect(apiClient.webSocketBaseUrl).not.toContain('x-stream-ext');
-    });
   });
 });

@@ -63,9 +63,19 @@ import type {
   TokenOrProvider,
 } from '../types';
 import { StateStore } from '@stream-io/state-store';
+import {
+  CoordinatorSocket,
+  CoordinatorSocketError,
+  NetworkMonitor,
+} from '@stream-io/ws';
 import { TokenManager } from '../common/TokenManager';
 import { ConnectionIdManager } from '../common/ConnectionIdManager';
-import { StableWSConnection } from '../common/real-time/StableWSConnection';
+import {
+  createSocketNetwork,
+  redialWhenStopped,
+  reportConnectionChanges,
+  toConnectionError,
+} from '../common/real-time/coordinator-socket';
 import { EventDispatcher } from '../common/EventDispatcher';
 import { ApiClient } from '../common/ApiClient';
 import {
@@ -150,9 +160,15 @@ type ActivityId = string;
 export class FeedsClient extends FeedsApi {
   readonly state: StateStore<FeedsClientState>;
   readonly moderation: ModerationClient;
+  /**
+   * The device's network and foreground status, read by the WebSocket connection to reconnect
+   * faster. Reads the browser's events by default.
+   */
+  readonly network = new NetworkMonitor();
 
   private readonly tokenManager: TokenManager;
-  private wsConnection?: StableWSConnection;
+  private socket?: CoordinatorSocket;
+  private stopFollowingSocket?: () => void;
   private readonly connectionIdManager: ConnectionIdManager;
   private readonly eventDispatcher = new EventDispatcher<
     FeedsEvent['type'],
@@ -408,7 +424,6 @@ export class FeedsClient extends FeedsApi {
   connectAnonymous = () => {
     this.checkIfUserIsConnected();
 
-    this.connectionIdManager.resolveConnectionidPromise();
     this.tokenManager.setTokenOrProvider(undefined);
     this.setGetBatchOwnFieldsThrottlingInterval(
       this.query_batch_own_fields_throttling_interval,
@@ -452,6 +467,10 @@ export class FeedsClient extends FeedsApi {
     return response;
   };
 
+  /**
+   * Connects the user, and resolves once the WebSocket connection is established. If
+   * `disconnectUser` is called before that, resolves without a connected user.
+   */
   connectUser = async (user: UserRequest, tokenProvider: TokenOrProvider) => {
     this.checkIfUserIsConnected();
 
@@ -461,30 +480,83 @@ export class FeedsClient extends FeedsApi {
       this.query_batch_own_fields_throttling_interval,
     );
 
+    let socket: CoordinatorSocket | undefined;
     try {
       addConnectionEventListeners(this.updateNetworkConnectionStatus);
-      this.wsConnection = new StableWSConnection(
-        {
-          user,
-          baseUrl: this.apiClient.webSocketBaseUrl,
-        },
-        this.tokenManager,
-        this.connectionIdManager,
-        [decodeWSEvent],
-      );
-      this.wsConnection.on('all', (event) =>
-        this.eventDispatcher.dispatch(event),
-      );
-      const connectedEvent = await this.wsConnection.connect();
+      socket = this.createSocket(user);
+      const connecting = this.openSocket(socket);
+      this.connectionIdManager.setSocket(socket, connecting);
+      const connectedEvent = await connecting;
+      if (this.socket !== socket) return;
       this.state.partialNext({
-        connected_user: connectedEvent?.me,
-        is_ws_connection_healthy: !!this.wsConnection?.isHealthy,
+        connected_user: connectedEvent.me as ConnectedUser,
+        is_ws_connection_healthy: socket.isConnected,
       });
     } catch (err) {
+      // ended by a disconnectUser call, the client may already belong to the next user
+      if (this.socket !== socket) return;
       await this.disconnectUser();
-      throw err;
+      throw toConnectionError(err);
     }
   };
+
+  private async openSocket(socket: CoordinatorSocket) {
+    // The socket gives a dial 10 seconds, token included. The first token may take longer.
+    await this.tokenManager.getToken();
+    if (this.socket !== socket) {
+      throw new CoordinatorSocketError('aborted', 'The user was disconnected');
+    }
+    return await socket.connect();
+  }
+
+  private createSocket(user: UserRequest) {
+    const tokens = this.tokenManager.source;
+    const socketNetwork = createSocketNetwork(this.network);
+    const socket = new CoordinatorSocket({
+      baseUrl: this.apiClient.baseUrl,
+      apiKey: this.apiClient.apiKey,
+      userAgent: this.apiClient.generateStreamClientHeader(),
+      products: ['feeds'],
+      user: {
+        id: user.id,
+        name: user.name,
+        image: user.image,
+        custom: user.custom,
+      },
+      tokens,
+      authType: this.tokenManager.isAnonymous ? 'anonymous' : 'jwt',
+      // it's up to the coordinator to decide what a token is good for
+      verifyTokenUser: false,
+      network: socketNetwork,
+      // a wrong offline report must not keep the client from connecting
+      offline: 'hint',
+      // a user who is banned or deleted while connected is not dialed for over and over
+      refusedRedial: 'stop',
+      logger: feedsLoggerSystem.getLogger('stable-ws-connection'),
+    });
+    socket.on('*', (event, receivedAt) => {
+      this.eventDispatcher.dispatch({
+        ...decodeWSEvent(event),
+        received_at: new Date(receivedAt),
+      } as FeedsEvent);
+    });
+    const stopReporting = reportConnectionChanges(
+      socket,
+      this.eventDispatcher.dispatch,
+    );
+    const stopRedialing = redialWhenStopped({
+      socket,
+      deviceNetwork: this.network,
+      socketNetwork,
+      canRefreshToken: !!tokens?.refreshable,
+    });
+    this.stopFollowingSocket = () => {
+      stopReporting();
+      stopRedialing();
+    };
+    this.socket = socket;
+    return socket;
+  }
 
   devToken = (userId: string) => {
     return streamDevToken(userId);
@@ -973,11 +1045,12 @@ export class FeedsClient extends FeedsApi {
   };
 
   disconnectUser = async () => {
-    if (this.wsConnection) {
-      this.wsConnection?.offAll();
-      await this.wsConnection?.disconnect();
-      this.wsConnection = undefined;
-    }
+    // detached before waiting for it to close, so the next user gets a clean client
+    const { socket } = this;
+    this.socket = undefined;
+    this.stopFollowingSocket?.();
+    this.stopFollowingSocket = undefined;
+    const socketClosed = socket?.disconnect();
 
     removeConnectionEventListeners(this.updateNetworkConnectionStatus);
 
@@ -995,6 +1068,9 @@ export class FeedsClient extends FeedsApi {
 
     this.cancelGetBatchOwnFieldsTimer();
     clearQueuedFeeds();
+
+    await socketClosed;
+    socket?.dispose();
   };
 
   on = this.eventDispatcher.on;
@@ -1215,18 +1291,41 @@ export class FeedsClient extends FeedsApi {
   }
 
   async stopWatchingFeed(request: { feed_group_id: string; feed_id: string }) {
+    const findFeeds = () =>
+      this.findAllActiveFeedsByFid(
+        `${request.feed_group_id}:${request.feed_id}`,
+      );
+    const markFeedsUnwatched = () =>
+      findFeeds().forEach((f) =>
+        handleWatchStopped.call(f, { clearWatchIntent: true }),
+      );
+
+    if (this.socket && !this.socket.isConnected) {
+      // before the next connection, which would start watching the feed again
+      markFeedsUnwatched();
+
+      // The watch belongs to the connection that was lost, so it's stopped there. On the next one
+      // this could stop a watch that was started after this call. A request still waiting for the
+      // next connection was made before this call, and has to be stopped there.
+      const { lastConnectionId } = this.connectionIdManager;
+      const isLoading = findFeeds().some(
+        (f) => f.currentState.is_loading_activities,
+      );
+      if (lastConnectionId && !isLoading) {
+        return await super.stopWatchingFeed({
+          ...request,
+          connection_id: lastConnectionId,
+        });
+      }
+    }
+
     const connectionId = await this.connectionIdManager.getConnectionId();
     const response = await super.stopWatchingFeed({
       ...request,
       connection_id: connectionId,
     });
 
-    const feeds = this.findAllActiveFeedsByFid(
-      `${request.feed_group_id}:${request.feed_id}`,
-    );
-    feeds.forEach((f) =>
-      handleWatchStopped.call(f, { clearWatchIntent: true }),
-    );
+    markFeedsUnwatched();
 
     return response;
   }
@@ -1491,7 +1590,7 @@ export class FeedsClient extends FeedsApi {
   private checkIfUserIsConnected() {
     if (
       this.state.getLatestValue().connected_user !== undefined ||
-      this.wsConnection ||
+      this.socket ||
       this.state.getLatestValue().is_anonymous
     ) {
       throw new Error(`Can't connect a new user, call "disconnectUser" first`);

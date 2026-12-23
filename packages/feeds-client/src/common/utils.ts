@@ -1,23 +1,11 @@
 export const sleep = (m: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, m));
 
-export function isFunction<T>(value: Function | T): value is Function {
-  return (
-    value &&
-    (Object.prototype.toString.call(value) === '[object Function]' ||
-      typeof value === 'function' ||
-      value instanceof Function)
-  );
-}
-
 /**
  * A map of known error codes.
  */
 export const KnownCodes = {
   TOKEN_EXPIRED: 40,
-  WS_CLOSED_SUCCESS: 1000,
-  WS_CLOSED_ABRUPTLY: 1006,
-  WS_POLICY_VIOLATION: 1008,
 };
 
 /**
@@ -72,7 +60,10 @@ function getRandomValuesWithMathRandom(bytes: Uint8Array): void {
 declare const msCrypto: Crypto;
 
 const getRandomValues = (() => {
-  if (typeof crypto !== 'undefined' && typeof crypto?.getRandomValues !== 'undefined') {
+  if (
+    typeof crypto !== 'undefined' &&
+    typeof crypto?.getRandomValues !== 'undefined'
+  ) {
     return crypto.getRandomValues.bind(crypto);
   } else if (typeof msCrypto !== 'undefined') {
     return msCrypto.getRandomValues.bind(msCrypto);
@@ -111,7 +102,6 @@ export const streamDevToken = (userId: string) => {
     'devtoken', // hardcoded signature
   ].join('.');
 };
-
 
 export interface DebouncedFunc<T extends (...args: any[]) => any> {
   /**

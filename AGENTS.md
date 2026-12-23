@@ -15,6 +15,7 @@ Three published packages live under `packages/`; `sample-apps/**` and `test-data
 ## Public repository
 
 This repository is public. Every commit, and every pull request, even a closed one, can be read by anyone, and removing content once it was pushed needs GitHub Support. Never add details of Stream's private backend or internal tooling, in code, docs, scripts, agent instructions or skills:
+
 - database names, schemas, tables and columns;
 - service names, ports, topology and internal hostnames;
 - names, paths and layout of private repositories, and their binaries and flags;
@@ -64,7 +65,7 @@ packages/
       activity-with-state-updates/    # ActivityWithStateUpdates: single-activity state
       bindings/react/                 # contexts/ hooks/ wrappers/ — the /react-bindings entry
       common/                         # ApiClient, TokenManager, EventDispatcher, Poll
-        real-time/                    # StableWSConnection, event models
+        real-time/                    # socket adapter (@stream-io/ws), event models
         search/                       # SearchController + Activity/Feed/User search sources
       feed/                           # Feed class, activity filters
         event-handlers/               # activity/ bookmark/ comment/ feed/ feed-member/
@@ -170,11 +171,14 @@ Two Vite details not to "simplify":
 | `TokenManager`                                        | `src/common/TokenManager.ts`                                     |
 | `EventDispatcher`                                     | `src/common/EventDispatcher.ts`                                  |
 | `ConnectionIdManager`                                 | `src/common/ConnectionIdManager.ts`                              |
-| `StableWSConnection`                                  | `src/common/real-time/StableWSConnection.ts`                     |
 | `SearchController`                                    | `src/common/search/SearchController.ts`                          |
 | `BaseSearchSource` + `Activity`/`Feed`/`User` sources | `src/common/search/`                                             |
 
 `FeedsClient` and `Feed` extend generated API base classes (`FeedsApi`, `FeedApi`) — see "Generated code".
+
+### WebSocket connection
+
+The connection is `CoordinatorSocket` from `@stream-io/ws`: dialing, health checks, backoff, token refresh and offline handling live in that package, not here. `FeedsClient.createSocket` configures it, and `src/common/real-time/coordinator-socket.ts` turns its state into `connection.changed` events and its errors into what `connectUser` rejects with. `TokenManager` holds one token for the socket and the API requests. The same file makes the socket dial again after it stopped by itself (refused, or offline with no report of the network being back). `FeedsClient.network` is the `NetworkMonitor` the socket follows; the React Native `StreamFeeds` wrapper feeds it from NetInfo and `AppState`.
 
 ### State management
 

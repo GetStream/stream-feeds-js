@@ -74,6 +74,7 @@
     "@stream-io/filter": "^1.0.1",
     "@stream-io/logger": "^2.0.0",
     "@stream-io/state-store": "^1.1.6",
+    "@stream-io/ws": "^0.6.0",
     "axios": "^1.13.6"
   },
   "devDependencies": {
