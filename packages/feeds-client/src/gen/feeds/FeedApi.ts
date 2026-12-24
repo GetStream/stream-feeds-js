@@ -109,10 +109,13 @@ export class FeedApi {
     });
   }
 
-  getFeedCounts(): Promise<StreamResponse<GetFeedCountsResponse>> {
+  getFeedCounts(request?: {
+    include_visible_activity_count?: boolean;
+  }): Promise<StreamResponse<GetFeedCountsResponse>> {
     return this.feedsApi.getFeedCounts({
       feed_id: this.id,
       feed_group_id: this.group,
+      ...request,
     });
   }
 

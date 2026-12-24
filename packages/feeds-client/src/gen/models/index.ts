@@ -3544,6 +3544,10 @@ export interface EnrichmentOptions {
    */
   include_score_vars?: boolean;
   /**
+   * Default: false. When true, the response includes visible_activity_count: the activities the user can see, which excludes other users' shadowed activities (client-side, the session user's own are kept; server-side, those of user_id; without a user, every shadowed activity is excluded). Costs one extra query when the feed has shadowed activities. First page only. Ignored with skip_all.
+   */
+  include_visible_activity_count?: boolean;
+  /**
    * Default: false. When true, skips all activity enrichments.
    */
   skip_activity?: boolean;
@@ -4047,6 +4051,10 @@ export interface FeedResponse {
    */
   visibility?: 'public' | 'visible' | 'followers' | 'members' | 'private';
   /**
+   * Number of activities in the feed the user can see: shadowed activities are excluded, except the user's own (activity_count includes them all). Only returned when the request sets include_visible_activity_count.
+   */
+  visible_activity_count?: number;
+  /**
    * Tags used for filtering feeds
    */
   filter_tags?: string[];
@@ -4130,6 +4138,10 @@ export interface FeedSuggestionResponse {
    * Visibility setting for the feed
    */
   visibility?: 'public' | 'visible' | 'followers' | 'members' | 'private';
+  /**
+   * Number of activities in the feed the user can see: shadowed activities are excluded, except the user's own (activity_count includes them all). Only returned when the request sets include_visible_activity_count.
+   */
+  visible_activity_count?: number;
   /**
    * Tags used for filtering feeds
    */
@@ -4865,6 +4877,10 @@ export interface GetFeedCountsResponse {
    * Sum of activity_count and comment_count
    */
   total_count: number;
+  /**
+   * Number of activities in the feed the user can see: shadowed activities are excluded, except the user's own (activity_count includes them all). Only returned when the request sets include_visible_activity_count.
+   */
+  visible_activity_count?: number;
 }
 
 export interface GetFollowSuggestionsResponse {
