@@ -11,9 +11,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { SheetList } from '@/components/bottom-sheet/SheetList';
 import { closeSheet } from '@/store/bottom-sheet-state-store';
 import {
-  setParent,
-  setEditingEntity,
   resetState,
+  setEditingEntity,
+  setParent,
 } from '@/store/comment-input-state-store';
 import { useCommentInputState } from '@/hooks/useCommentInputState';
 import { useStableCallback } from '@/hooks/useStableCallback';

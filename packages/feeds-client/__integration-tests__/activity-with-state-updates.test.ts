@@ -7,10 +7,10 @@ import type {
   UserRequest,
 } from '../src';
 import {
-  getTestUser,
   createTestClient,
   createTestTokenGenerator,
   getServerClient,
+  getTestUser,
   waitForEvent,
 } from './utils';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';

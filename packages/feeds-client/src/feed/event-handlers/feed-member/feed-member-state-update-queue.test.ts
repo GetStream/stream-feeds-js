@@ -78,11 +78,11 @@ describe(`Feed member ${shouldUpdateState.name} integration`, () => {
       const payload = (makePayload as () => Record<string, unknown>)();
 
       // HTTP first
-      (handler as Function).call(feed, payload, false);
+      (handler as (...args: unknown[]) => unknown).call(feed, payload, false);
 
       // WS second — should be skipped
       const stateBefore = feed.currentState;
-      (handler as Function).call(feed, payload);
+      (handler as (...args: unknown[]) => unknown).call(feed, payload);
 
       const stateAfter = feed.currentState;
       expect(stateAfter).toBe(stateBefore);
@@ -96,11 +96,11 @@ describe(`Feed member ${shouldUpdateState.name} integration`, () => {
       const payload = (makePayload as () => Record<string, unknown>)();
 
       // WS first
-      (handler as Function).call(feed, payload);
+      (handler as (...args: unknown[]) => unknown).call(feed, payload);
 
       // HTTP second — should be skipped
       const stateBefore = feed.currentState;
-      (handler as Function).call(feed, payload, false);
+      (handler as (...args: unknown[]) => unknown).call(feed, payload, false);
 
       const stateAfter = feed.currentState;
       expect(stateAfter).toBe(stateBefore);
@@ -123,7 +123,7 @@ describe(`Feed member ${shouldUpdateState.name} integration`, () => {
         };
       }
 
-      (handler as Function).call(feed, payload);
+      (handler as (...args: unknown[]) => unknown).call(feed, payload);
 
       // @ts-expect-error Using Feed internals for tests only
       expect(feed.stateUpdateQueue).toEqual(new Set());

@@ -1,11 +1,11 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { FeedsClient } from '../src/feeds-client';
 import {
   createTestClient,
   createTestTokenGenerator,
   deleteUsersIgnoringRateLimit,
-  getTestUser,
   getServerClient,
+  getTestUser,
   waitForEvent,
 } from './utils';
 import type { UserRequest } from '../src/gen/models';

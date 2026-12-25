@@ -1,4 +1,4 @@
-import type { StreamResponse, FeedsApi } from '../../gen-imports';
+import type { FeedsApi, StreamResponse } from '../../gen-imports';
 import type {
   AcceptFeedMemberInviteRequest,
   AcceptFeedMemberInviteResponse,

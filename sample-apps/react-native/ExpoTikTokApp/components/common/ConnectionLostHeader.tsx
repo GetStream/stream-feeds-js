@@ -1,9 +1,9 @@
 import React from 'react';
-import { Text, StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import Animated, {
   useAnimatedStyle,
-  withTiming,
   useDerivedValue,
+  withTiming,
 } from 'react-native-reanimated';
 import {
   useClientConnectedUser,

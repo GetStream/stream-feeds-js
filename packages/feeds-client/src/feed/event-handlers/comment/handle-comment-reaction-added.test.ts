@@ -1,14 +1,14 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleCommentReactionAdded } from './handle-comment-reaction-added';
 import {
+  generateCommentReactionAddedEvent,
   generateCommentResponse,
+  generateFeedReactionResponse,
   generateFeedResponse,
   generateOwnUser,
   getHumanId,
-  generateCommentReactionAddedEvent,
-  generateFeedReactionResponse,
 } from '../../../test-utils';
 import type {
   CommentResponse,

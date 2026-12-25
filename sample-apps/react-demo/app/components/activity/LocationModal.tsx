@@ -1,4 +1,4 @@
-import { useCallback, useRef, forwardRef, useImperativeHandle, useState } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 import { getCityFromCoords, getCoordsFromCity } from '../../utility/geocoding';
 
 export type LocationData = {

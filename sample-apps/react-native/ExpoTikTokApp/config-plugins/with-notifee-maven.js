@@ -1,7 +1,7 @@
 const {
   withProjectBuildGradle,
   withSettingsGradle,
-// eslint-disable-next-line import/no-extraneous-dependencies
+// eslint-disable-next-line import-x/no-extraneous-dependencies
 } = require('@expo/config-plugins');
 
 const REPO_LINES = [

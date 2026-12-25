@@ -32,7 +32,7 @@ The public API, as the SDK uses it, is fine. Tooling and agent skills that need 
 - **Task orchestration:** Nx (`nx.json` + per-package `project.json`) — used **only** for the release `version` targets. `cacheableOperations` is empty, so Nx caching is effectively off and day-to-day builds go through `yarn workspaces foreach`.
 - **Testing:** Vitest 4. There is no Jest in the published packages (only in the Expo sample app) and no Playwright/e2e suite.
 - **Bundler:** Vite 8 / Rolldown for `feeds-client`; plain `tsc` for `react-sdk`; `tsc` + react-native-builder-bob for `react-native-sdk`
-- **Lint/format:** ESLint flat config (`eslint.config.mjs`, `--max-warnings=0`) + Prettier (`.prettierrc`: 80 columns, single quotes, trailing commas)
+- **Lint/format:** ESLint flat config (`eslint.config.mjs`, `--max-warnings=0`) + Prettier (shared `@stream-io/js-config/prettier` via the root `package.json` `prettier` field: 80 columns, single quotes, trailing commas). ESLint layers and tsconfig presets also come from `@stream-io/js-config`
 - **Peer ranges:** React `^17 || ^18 || ^19` · React Native `>=0.73.0` · Expo `>=51.0.0`
 - **CI:** GitHub Actions — lint + build + tests on every PR
 - **Release:** Nx + `@jscutlery/semver`, driven by Conventional Commits
@@ -49,7 +49,7 @@ The public API, as the SDK uses it, is fine. Tooling and agent skills that need 
 
 ### Root configuration files
 
-`.nvmrc` · `.yarnrc.yml` · `nx.json` · `eslint.config.mjs` · `.prettierrc` / `.prettierignore` · `.editorconfig` · `tsconfig.json` (base, mainly `paths` aliases) · `generate-openapi.sh` · `patches/` · `.claudeignore` / `.cursorignore` / `.cursorindexignore` (all three just exclude `.env*` files)
+`.nvmrc` · `.yarnrc.yml` · `nx.json` · `eslint.config.mjs` · `.prettierignore` · `.editorconfig` · `tsconfig.json` (editor fallback: `library-web` preset + `paths` aliases) · `generate-openapi.sh` · `patches/` · `.claudeignore` / `.cursorignore` / `.cursorindexignore` (all three just exclude `.env*` files)
 
 There is no prose/docs linter — Prettier formats markdown, nothing lints its content.
 
@@ -126,7 +126,7 @@ yarn lint:gen              # eslint --fix + prettier over src/gen
 # packages/feeds-client
 yarn tsc -p tsconfig.lib.json --composite false --declarationMap false --emitDeclarationOnly false --noEmit
 # packages/react-sdk
-yarn tsc -p tsconfig.json --composite false --declaration false --noEmit
+yarn tsc -p tsconfig.json --composite false --declaration false --declarationMap false --noEmit
 # packages/react-native-sdk
 yarn tsc -p tsconfig.json --composite false --declaration false --declarationMap false --noEmit
 ```
@@ -270,7 +270,7 @@ When adding an event: add the handler file, export it from the domain `index.ts`
 2. regenerates it from `feeds-clientside-api.yaml` in a **sibling checkout of the private `chat` repo at `../chat`** (relative to this repo's parent directory) — without that checkout the script cannot run,
 3. finishes with `yarn lint:gen`.
 
-`yarn lint:gen` is why `eslint-plugin-unused-imports` must stay installed — it cleans up the generator's unused imports.
+`yarn lint:gen` relies on the `generated([...])` layer of `@stream-io/js-config/eslint` (`unused-imports/no-unused-imports`) in `eslint.config.mjs` — it cleans up the generator's unused imports.
 
 Generated API classes reach the hand-written client through `src/gen-imports.ts`, a deliberate indirection layer that re-exports `ApiClient`, `StreamResponse` and `FeedsClient as FeedsApi`. It exists to break what would otherwise be a circular import. Don't collapse it.
 
@@ -303,14 +303,14 @@ Enforced with `--max-warnings=0` from the single flat config at `eslint.config.m
 
 - `no-console` is an **error** under `packages/**/*.ts` (relaxed in `__integration-tests__/docs-snippets/`)
 - `react-hooks/exhaustive-deps` is an **error**, not a warning
-- `@typescript-eslint/consistent-type-imports`, `@typescript-eslint/no-shadow`, `import/no-extraneous-dependencies`, `dot-notation` are errors
+- `@typescript-eslint/consistent-type-imports`, `@typescript-eslint/no-shadow`, `import-x/no-extraneous-dependencies`, `dot-notation` are errors
 - `@typescript-eslint/array-type` is `array-simple`
 - `@typescript-eslint/no-explicit-any` is **off** — `any` is tolerated, mostly for generated code
 - `**/*.test.ts` relaxes `dot-notation` and `no-non-null-asserted-optional-chain`
 
 ### Known rough edges — don't trust these
 
-- Root `tsconfig.json` `paths` for `@stream-io/feeds-client` point at `packages/feeds-client/index.ts` and `packages/feeds-client/@react-bindings/index.ts`. **Neither file exists** (the real ones are `src/index.ts` and `src/bindings/react/index.ts`). Only `react-native-sdk` extends the root config.
+- Root `tsconfig.json` `paths` for `@stream-io/feeds-client` point at `packages/feeds-client/index.ts` and `packages/feeds-client/@react-bindings/index.ts`. **Neither file exists** (the real ones are `src/index.ts` and `src/bindings/react/index.ts`). No package extends the root config; package tsconfigs extend the `@stream-io/js-config` presets directly.
 - `react-native-sdk`'s `build` runs `tsc` and then `rimraf dist` before `bob build`, so that `tsc` pass emits nothing — it is purely a type gate.
 - `src/__mocks__/` exists but is empty. It is not a Vitest automock directory in use; ignore it.
 
@@ -405,7 +405,7 @@ yarn lint:all
 yarn lint:all:fix
 ```
 
-**Always run `yarn prettier --write` on changed files before considering a change complete.** Follow the "zero warnings" policy — fix new warnings, never introduce any. Respect `eslint.config.mjs` and `.prettierrc`; scope and justify every exception.
+**Always run `yarn prettier --write` on changed files before considering a change complete.** Follow the "zero warnings" policy — fix new warnings, never introduce any. Respect `eslint.config.mjs` and the shared Prettier config; scope and justify every exception.
 
 ### Commits & PRs
 

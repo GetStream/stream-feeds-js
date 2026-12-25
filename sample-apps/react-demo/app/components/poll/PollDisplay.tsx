@@ -1,12 +1,12 @@
 import {
-  useClientConnectedUser,
-  useFeedsClient,
-  useStateStore,
   type ActivityResponse,
   type PollResponseData,
   type PollState,
+  useClientConnectedUser,
+  useFeedsClient,
+  useStateStore,
 } from '@stream-io/feeds-react-sdk';
-import { useCallback, useMemo, useOptimistic, useRef, useState, startTransition } from 'react';
+import { startTransition, useCallback, useMemo, useOptimistic, useRef, useState } from 'react';
 import { ErrorToast } from '../utility/ErrorToast';
 import { ConfirmDialog, type ConfirmDialogHandle } from '../utility/ConfirmDialog';
 

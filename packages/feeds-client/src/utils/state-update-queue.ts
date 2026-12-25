@@ -224,6 +224,7 @@ export function getStateUpdateQueueId(...args: StateUpdateQueuePairTuples) {
     }
     default: {
       ensureExhausted(data, 'Encountered unknown state update queue prefix.');
+      return undefined;
     }
   }
 }

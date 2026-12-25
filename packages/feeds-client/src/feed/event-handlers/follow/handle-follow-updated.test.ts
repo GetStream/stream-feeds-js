@@ -1,12 +1,12 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleFollowUpdated } from './handle-follow-updated';
 import {
-  generateFollowResponse,
   generateFeedResponse,
-  getHumanId,
+  generateFollowResponse,
   generateOwnUser,
+  getHumanId,
 } from '../../../test-utils/response-generators';
 import type { FollowResponse } from '../../../gen/models';
 

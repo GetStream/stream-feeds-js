@@ -1,11 +1,11 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FeedsClient } from '../src/feeds-client';
 import {
   createTestClient,
   createTestTokenGenerator,
   getTestUser,
 } from './utils';
-import type { UserRequest, AddActivityResponse } from '../src/gen/models';
+import type { AddActivityResponse, UserRequest } from '../src/gen/models';
 import type { StreamResponse } from '../src/gen-imports';
 
 describe('Feed Pagination Integration Tests', () => {

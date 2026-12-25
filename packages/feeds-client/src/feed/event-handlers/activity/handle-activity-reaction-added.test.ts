@@ -1,13 +1,13 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleActivityReactionAdded } from './handle-activity-reaction-added';
 import {
   generateActivityPinResponse,
+  generateActivityReactionAddedEvent,
   generateActivityResponse,
   generateFeedResponse,
   generateOwnUser,
-  generateActivityReactionAddedEvent,
   getHumanId,
 } from '../../../test-utils';
 import { shouldUpdateState } from '../../../utils';

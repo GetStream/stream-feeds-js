@@ -6,7 +6,7 @@ import type {
 import { ActivityIndicator, FlatList, StyleSheet } from 'react-native';
 import { Activity } from '@/components/activity-section-list/Activity';
 import { useCallback } from 'react';
-import { LoadingIndicator, ErrorIndicator } from '@/components/indicators';
+import { ErrorIndicator, LoadingIndicator } from '@/components/indicators';
 import { View } from '@/components/common/Themed';
 
 const renderItem = ({

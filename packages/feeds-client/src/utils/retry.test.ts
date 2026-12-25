@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { withRetry, isRetryableError } from './retry';
+import { isRetryableError, withRetry } from './retry';
 import { StreamApiError } from '../common/types';
 
 describe('withRetry', () => {

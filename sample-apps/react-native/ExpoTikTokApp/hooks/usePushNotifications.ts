@@ -1,15 +1,15 @@
 import type {
   FirebaseMessagingTypes} from '@react-native-firebase/messaging';
 import {
-  getMessaging,
+  AuthorizationStatus,
   getInitialNotification as fbGetInitialNotification,
-  requestPermission,
-  onTokenRefresh,
+  getMessaging,
+  getToken,
+  hasPermission,
   onMessage,
   onNotificationOpenedApp,
-  hasPermission,
-  getToken,
-  AuthorizationStatus
+  onTokenRefresh,
+  requestPermission
 } from '@react-native-firebase/messaging';
 import { getApp } from '@react-native-firebase/app';
 

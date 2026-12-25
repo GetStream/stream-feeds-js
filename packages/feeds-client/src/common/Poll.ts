@@ -1,9 +1,9 @@
 import { StateStore } from '@stream-io/state-store';
 import type { FeedsClient } from '../feeds-client';
 import type {
+  PollResponseData,
   PollVoteResponseData,
   QueryPollVotesRequest,
-  PollResponseData,
 } from '../gen/models';
 
 export type PollUpdatePayload = {

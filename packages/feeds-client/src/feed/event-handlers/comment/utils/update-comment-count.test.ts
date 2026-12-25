@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { updateCommentCount as updateCommentCountInternal } from './update-comment-count';
 import * as commentHandlers from '../handle-comment-updated';

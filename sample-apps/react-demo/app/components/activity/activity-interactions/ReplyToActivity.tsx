@@ -1,4 +1,4 @@
-import { StreamFeed, type ActivityResponse } from '@stream-io/feeds-react-sdk';
+import { type ActivityResponse, StreamFeed } from '@stream-io/feeds-react-sdk';
 import { useCallback, useRef, useState } from 'react';
 import { ActionButton } from '@/app/components/utility/ActionButton';
 import { ActivityComposer } from '../ActivityComposer';

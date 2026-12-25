@@ -1,16 +1,16 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Feed } from '../../../feed';
 import { FeedsClient } from '../../../feeds-client';
 import { handleBookmarkDeleted } from './handle-bookmark-deleted';
 import {
   generateActivityPinResponse,
   generateActivityResponse,
+  generateBookmarkDeletedEvent,
+  generateBookmarkResponse,
+  generateFeedReactionResponse,
   generateFeedResponse,
   generateOwnUser,
   getHumanId,
-  generateFeedReactionResponse,
-  generateBookmarkDeletedEvent,
-  generateBookmarkResponse,
 } from '../../../test-utils/response-generators';
 
 describe(handleBookmarkDeleted.name, () => {

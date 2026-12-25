@@ -3,7 +3,7 @@ import type {
   AggregatedActivityResponse,
   StoriesFeedUpdatedEvent,
 } from '../../../gen/models';
-import type { UpdateStateResult, EventPayload } from '../../../types-internal';
+import type { EventPayload, UpdateStateResult } from '../../../types-internal';
 import type { Feed } from '../../feed';
 import { updateActivity } from '../activity-updater';
 import { addAggregatedActivitiesToState } from '../add-aggregated-activities-to-state';
@@ -72,7 +72,7 @@ export function updateStoriesFeedFromEvent(
     changed: true,
     data: {
       aggregated_activities: aggregatedActivities,
-      activities: activities,
+      activities,
     },
   };
   if (event.aggregated_activities) {

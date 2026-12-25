@@ -1,7 +1,7 @@
 import {
-  useStateStore,
   type Feed,
   type FeedState,
+  useStateStore,
 } from '@stream-io/feeds-react-sdk';
 import { ToggleFollowButton } from './ToggleFollowButton';
 import { Avatar } from './utility/Avatar';

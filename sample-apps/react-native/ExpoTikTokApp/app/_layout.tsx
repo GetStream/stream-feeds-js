@@ -1,4 +1,4 @@
-import { View, Text } from '@/components/common/Themed';
+import { Text, View } from '@/components/common/Themed';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import {
   DarkTheme,

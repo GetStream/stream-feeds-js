@@ -14,7 +14,7 @@ import { NavLink } from '../../components/utility/NavLink';
 import { ActivityList } from '../../components/activity/ActivityList';
 import { ProfilePageSkeleton } from '../../components/utility/loading-skeletons/ProfilePageSkeleton';
 import { useParams } from 'next/navigation';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ToggleFollowButton } from '@/app/components/ToggleFollowButton';
 import { TogglePremiumMembershipButton } from '@/app/components/TogglePremiumMembershipButton';
 import { FollowListModal, type FollowListModalHandle } from '@/app/components/FollowListModal';

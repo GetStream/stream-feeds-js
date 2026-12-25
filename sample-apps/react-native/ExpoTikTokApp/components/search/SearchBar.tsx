@@ -1,4 +1,4 @@
-import { View, TextInput, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
   useSearchContext,
