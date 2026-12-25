@@ -2,6 +2,13 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [2.13.0](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.12.1...@stream-io/feeds-client-2.13.0) (2026-12-24)
+
+
+### Features
+
+* Add visible_activity_count to feed responses and getFeedCounts ([#340](https://github.com/GetStream/stream-feeds-js/issues/340)) ([33a3611](https://github.com/GetStream/stream-feeds-js/commit/33a3611970075687878d99f20029ba5e2c846552))
+
 ## [2.12.1](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-client-2.12.0...@stream-io/feeds-client-2.12.1) (2026-12-16)
 
 

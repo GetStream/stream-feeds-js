@@ -2,6 +2,11 @@
 
 This file was generated using [@jscutlery/semver](https://github.com/jscutlery/semver).
 
+## [1.0.28](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-react-sdk-1.0.27...@stream-io/feeds-react-sdk-1.0.28) (2026-12-24)
+
+### Dependency Updates
+
+* `@stream-io/feeds-client` updated to version `2.13.0`
 ## [1.0.27](https://github.com/GetStream/stream-feeds-js/compare/@stream-io/feeds-react-sdk-1.0.26...@stream-io/feeds-react-sdk-1.0.27) (2026-12-16)
 
 ### Dependency Updates

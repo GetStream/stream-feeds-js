@@ -1,6 +1,6 @@
 {
   "name": "@stream-io/feeds-client",
-  "version": "2.12.1",
+  "version": "2.13.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/GetStream/stream-feeds-js.git",
